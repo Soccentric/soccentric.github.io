@@ -230,6 +230,7 @@ section:nth-of-type(odd) .arch{background:var(--bg-2)}
 .legend{display:flex;flex-wrap:wrap;gap:8px 22px;margin:4px 0 26px;font-size:14px;color:var(--ink-2)}
 .legend .lg::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:8px;vertical-align:-1px;background:var(--accent)}
 .legend .lg.vv::before{background:var(--accent-2)}
+.legend .lg.fac::before{background:var(--accent-3)}
 
 /* ---- engineering notes ---- */
 .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -511,6 +512,9 @@ h3.cat-vv+.catb+.cards .rcard{background:var(--tint-2)}
 h3.cat-vv+.catb+.cards .rcard .tech{color:var(--accent-2)}
 .rcard .rrole{margin-top:4px;font:500 12px var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
 h3.cat-vv+.catb+.cards .rcard .rrole{color:var(--accent-2)}
+h3.cat-fac+.catb+.cards .rcard{background:var(--tint-3)}
+h3.cat-fac+.catb+.cards .rcard .tech,h3.cat-fac+.catb+.cards .rcard .rrole{color:var(--accent-3)}
+h3.cat-fac+.catb+.cards .rcard li::before{background:var(--accent-3)}
 .rcard .rrole .rmeta{text-transform:none;letter-spacing:0;font-weight:400}
 .rcard .rsum{margin:0 0 14px;font-size:14.5px;line-height:1.55;color:var(--ink-2)}
 #features h3[id]{scroll-margin-top:84px}
