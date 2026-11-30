@@ -380,6 +380,8 @@ footer{border-top:1px solid var(--line)}
 .arch-svg .edge-t{font:500 11px var(--mono);fill:var(--accent);letter-spacing:.04em}
 .arch-svg .device{stroke:var(--line-2);stroke-dasharray:4 5}
 .arch-svg .pill{fill:transparent;stroke:var(--line-2)}.arch-svg .pill-t{font:500 12px var(--mono);fill:var(--ink-2)}
+.arch-svg .bic{fill:none;stroke:var(--ink-2);stroke-width:1.4}.arch-svg .bid{fill:var(--accent)}
+.arch-svg .node.on .bic{stroke:var(--accent)}
 .legend .lg::before{width:10px;height:10px}
 
 /* ---- diagram hover: light the path through a box, arrows flow along it ---- */
