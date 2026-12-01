@@ -350,7 +350,7 @@ async function start(canvas) {
   let probe = 0, probeT = 0;
 
   const frame = (now) => {
-    const raw = (now - last) / 1000, dt = Math.min(raw, 0.05); last = now;
+    const raw = (now - last) / 1000, dt = Math.max(0, Math.min(raw, 0.05)); last = now;
     if (visible && !document.hidden) {
       pulse = Math.max(0, pulse - dt * 1.45);
       const speed = 1 + pulse * 0.9;
@@ -373,7 +373,7 @@ async function start(canvas) {
       syncFats();
       renderer.render(scene, camera);
 
-      if (raw < 0.25 && ++probe <= 90) {
+      if (raw > 0 && raw < 0.25 && ++probe <= 90) {
         probeT += raw;
         if (probe === 90 && probeT / 90 > 1 / 40 && ratio > 1) {
           ratio = Math.max(1, ratio * 0.65);
@@ -560,7 +560,7 @@ const SCENES = {
       const v = [0, 0, 0], tmp = new THREE.Color();
       return (t) => {
         const pal = kit.pal();
-        const u = t / 6, k = Math.floor(u) % knots.length, f = u - Math.floor(u);
+        const u = t / 6, k = ((Math.floor(u) % knots.length) + knots.length) % knots.length, f = u - Math.floor(u);
         const e = f < 0.72 ? 0 : (1 - Math.cos(((f - 0.72) / 0.28) * Math.PI)) / 2;
         const [p0, q0] = knots[k], [p1, q1] = knots[(k + 1) % knots.length];
         const p = p0 + (p1 - p0) * e, q = q0 + (q1 - q0) * e;
