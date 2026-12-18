@@ -940,3 +940,47 @@ section .pillars>div:hover,section .diff:hover{border-top-color:var(--accent)}
 .brand i,.brand em{font-style:italic;font-weight:500;padding-right:.04em}
 .brand .mark,.brand .mark-logo{width:26px;height:26px;flex:none}
 @media(max-width:420px){.brand{font-size:16px;letter-spacing:.1em;gap:9px}.brand span{margin-right:-.1em}.brand .mark,.brand .mark-logo{width:22px;height:22px}}
+
+/* ---- flow: scroll-linked motion layer (decoration only; see flow.js) ---- */
+html.flow .scroll-progress{display:block;position:fixed;top:0;left:0;right:0;height:2px;z-index:50;pointer-events:none;
+ background:linear-gradient(90deg,var(--accent),var(--accent-2,var(--accent)));transform-origin:0 50%;transform:scaleX(var(--flow,0))}
+html.flow .hero-pcb{translate:0 0;will-change:translate}
+html.flow p.lit .w{opacity:.24;transition:opacity .12s linear}
+html.flow h2.reveal em{background:linear-gradient(var(--accent),var(--accent)) 0 100%/0 2px no-repeat;padding-bottom:2px;transition:background-size .9s var(--ease) .25s}
+html.flow h2.reveal.in em{background-size:100% 2px}
+html.flow .rcard:hover,html.flow .diff:hover,html.flow .hw-fam:hover,html.flow .glance:hover,html.flow .note:hover{
+ background-image:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),color-mix(in srgb,var(--accent) 9%,transparent),transparent 70%)}
+html.flow .btn.primary{position:relative;overflow:hidden}
+html.flow .btn.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%);
+ transform:translateX(-120%);transition:transform .7s var(--ease)}
+html.flow .btn.primary:hover::after{transform:translateX(120%)}
+.rail{position:fixed;right:18px;top:50%;transform:translateY(-50%);z-index:20;display:flex;flex-direction:column;gap:2px;opacity:0;pointer-events:none;transition:opacity .35s var(--ease)}
+.rail.show{opacity:1;pointer-events:auto}
+.rail a{position:relative;display:flex;align-items:center;justify-content:center;width:18px;height:22px;color:var(--muted);text-decoration:none;font:500 11.5px/1 var(--mono)}
+.rail a span{position:absolute;right:24px;top:50%;margin-top:-12px;opacity:0;transform:translateX(6px);pointer-events:none;transition:opacity .2s,transform .2s;white-space:nowrap;background:var(--bg);padding:3px 8px;border-radius:6px;border:1px solid var(--line)}
+.rail a i{width:7px;height:7px;border-radius:50%;background:var(--line-2,var(--line));transition:background .25s,transform .25s}
+.rail a:hover span,.rail a:focus-visible span{opacity:1;transform:none}
+.rail a.on i{background:var(--accent);transform:scale(1.5)}
+.rail a:hover i{background:var(--ink)}
+@media(prefers-reduced-motion:reduce){.rail{display:none}}
+
+/* ---- heavier pass: bolder entrances, scroll reveals, board float, card lift ---- */
+@keyframes flowRise{from{opacity:0;transform:translate3d(0,38px,0);filter:blur(7px)}to{opacity:1;transform:none;filter:none}}
+html.flow.js-anim .hero .eyebrow,html.flow.js-anim .hero h1,html.flow.js-anim .hero .pitch,html.flow.js-anim .hero .lead,
+html.flow.js-anim .hero .chips,html.flow.js-anim .hero .btns,html.flow.js-anim .hero .byline{animation:flowRise .95s cubic-bezier(.16,1,.3,1) both}
+html.flow.js-anim .hero .eyebrow{animation-delay:.05s}html.flow.js-anim .hero h1{animation-delay:.18s}html.flow.js-anim .hero .pitch{animation-delay:.34s}
+html.flow.js-anim .hero .lead{animation-delay:.48s}html.flow.js-anim .hero .chips{animation-delay:.62s}html.flow.js-anim .hero .btns{animation-delay:.74s}html.flow.js-anim .hero .byline{animation-delay:.86s}
+@keyframes pcbIn{from{opacity:0;transform:translate3d(140px,-44%,0) rotate(5deg) scale(.88)}to{opacity:1;transform:translate3d(0,-50%,0) rotate(0) scale(1)}}
+@keyframes pcbFloat{from{rotate:-1.1deg;scale:1}to{rotate:1.1deg;scale:1.03}}
+html.flow .hero-pcb{animation:pcbIn 1.4s cubic-bezier(.16,1,.3,1) .35s both,pcbFloat 7s ease-in-out 1.8s infinite alternate}
+@keyframes pcbInStatic{from{opacity:0;transform:translateY(50px) scale(.94)}to{opacity:1;transform:none}}
+@media(max-width:1100px){html.flow .hero-pcb{animation:pcbInStatic 1.1s cubic-bezier(.16,1,.3,1) .3s both}}
+html.flow.js-anim .reveal{opacity:0;transform:translate3d(0,56px,0) scale(.965);
+ transition:opacity .85s var(--ease) calc(var(--i,0)*95ms),transform 1s cubic-bezier(.16,1,.3,1) calc(var(--i,0)*95ms)}
+html.flow.js-anim .reveal.in{opacity:1;transform:none}
+html.flow.js-anim h2.reveal{transform:translate3d(-40px,0,0)}html.flow.js-anim h2.reveal.in{transform:none}
+html.flow .scroll-progress{height:3px;box-shadow:0 0 14px color-mix(in srgb,var(--accent) 70%,transparent)}
+html.flow .cards>*,html.flow .diffs>*,html.flow .pillars>div,html.flow .hw>*{translate:0 calc(var(--dy,0px) + var(--lift,0px));transition:translate .45s cubic-bezier(.16,1,.3,1)}
+html.flow .rcard:hover,html.flow .diff:hover,html.flow .pillars>div:hover,html.flow .hw>*:hover{--lift:-8px;box-shadow:0 22px 40px -22px rgba(0,0,0,.35)!important}
+html.flow .arch .node{transition:opacity .5s,filter .5s}
+@media(prefers-reduced-motion:reduce){html.flow .hero-pcb{animation:none}}
