@@ -1,116 +1,253 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SoCcentric · Open Platform for Embedded Systems</title><meta name="description" content="Open embedded system platforms by SoCcentric across 10 silicon families. Hardware reference designs, Yocto Linux with OTA and secure boot, RTOS, management, fleet and IV&amp;V (AGPL-3.0 or commercial license)."><meta name="author" content="Sandesh Ghimire">
-<link rel="canonical" href="https://soccentric.github.io/"><meta property="og:title" content="SoCcentric · Open Platform for Embedded Systems"><meta property="og:description" content="Open embedded system platforms by SoCcentric across 10 silicon families. Hardware reference designs, Yocto Linux with OTA and secure boot, RTOS, management, fleet and IV&amp;V (AGPL-3.0 or commercial license).">
-<meta property="og:type" content="website"><meta property="og:url" content="https://soccentric.github.io/"><meta property="og:image" content="https://soccentric.github.io/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://soccentric.github.io/assets/og.png">
-<meta name="theme-color" content="#0a0a0a"><link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
-<script>document.documentElement.dataset.theme="light";try{var p=new URLSearchParams(location.search),q=p.get("theme");if(q==="dark"||q==="light"){document.documentElement.dataset.theme=q;try{localStorage.setItem("theme",q)}catch(e){}p.delete("theme");var s=p.toString();history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash)}else{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-anim");</script><script>if(/\.github\.io$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-61ZPWZPWJN");var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-61ZPWZPWJN";document.head.append(g)}</script><link rel="icon" href="assets/chip.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css?v=55cb67fcf1"><script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script><script type="module" src="hero.js?v=1c8ba06b72"></script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "SoCcentric", "url": "https://soccentric.github.io/", "sameAs": ["https://soccentric.com", "https://github.com/Soccentric"], "founder": {"@type": "Person", "name": "Sandesh Ghimire", "jobTitle": "Embedded software and firmware engineer", "email": "mailto:sandesh@soccentric.com"}}</script><script src="contact.js?v=32834fab5b" defer></script></head>
-<body><div class="scroll-progress" aria-hidden="true"></div><a class="skip" href="#main">Skip to content</a><header><div class="wrap"><a class="brand" href="https://soccentric.github.io/" aria-label="SoCcentric home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="pins" d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect class="pkg" x="5" y="5" width="14" height="14" rx="2.5"/><rect class="die" x="9" y="9" width="6" height="6" rx="1"/></svg><span>SOCCENTR<i>I</i>C</span></a><nav aria-label="Main"><span class="links" id="navlinks"><a href="#main">Home</a><a href="#story">Why</a><a href="#what">What you get</a><a href="#open">Open platform</a><a href="#arch">Architecture</a><a href="#notes">Notes</a><a href="#platforms">Platforms</a></span><a class="hire" href="https://soccentric.com/?contact=1" data-contact aria-label="Contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>Contact</span></a><button class="theme" type="button" aria-label="Switch between dark and light theme" title="Dark / light theme"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button><button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></nav></div></header>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SoCcentric · Open Platform for Embedded Systems</title>
+<meta name="description" content="Open embedded system platforms by SoCcentric across 10 silicon families. Hardware reference designs, Yocto Linux with OTA and secure boot, RTOS, management, fleet and IV&amp;V (AGPL-3.0 or commercial license).">
+<meta name="author" content="Sandesh Ghimire">
+<link rel="canonical" href="https://soccentric.github.io/">
+<meta property="og:title" content="SoCcentric · Open Platform for Embedded Systems">
+<meta property="og:description" content="Open embedded system platforms by SoCcentric across 10 silicon families. Hardware reference designs, Yocto Linux with OTA and secure boot, RTOS, management, fleet and IV&amp;V (AGPL-3.0 or commercial license).">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://soccentric.github.io/">
+<meta property="og:image" content="https://soccentric.github.io/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://soccentric.github.io/assets/og.png">
+<meta name="theme-color" content="#f7f5f0">
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.dataset.theme="light";try{var p=new URLSearchParams(location.search),q=p.get("theme");if(q==="dark"||q==="light"){document.documentElement.dataset.theme=q;try{localStorage.setItem("theme",q)}catch(e){}p.delete("theme");var s=p.toString();history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash)}else{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-anim");</script>
+<script>if(/\.github\.io$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-61ZPWZPWJN");var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-61ZPWZPWJN";document.head.append(g)}</script>
+<link rel="icon" href="assets/chip.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css?v=fa15e46bca">
+<script src="contact.js?v=32834fab5b" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SoCcentric","url":"https://soccentric.github.io/","sameAs":["https://soccentric.com","https://github.com/Soccentric"],"founder":{"@type":"Person","name":"Sandesh Ghimire","jobTitle":"Embedded software and firmware engineer","email":"mailto:sandesh@soccentric.com"}}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://soccentric.github.io/" aria-label="SoCcentric home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="pins" d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect class="pkg" x="5" y="5" width="14" height="14" rx="2.5"/><rect class="die" x="9" y="9" width="6" height="6" rx="1"/></svg><span>SOCCENTR<i>I</i>C</span></a>
+    <nav aria-label="Main">
+      <span class="links" id="navlinks"><a href="#main">Home</a><a href="#story">Why</a><a href="#what">What you get</a><a href="#open">Open platform</a><a href="#arch">Architecture</a><a href="#notes">Notes</a><a href="#platforms">Platforms</a></span>
+      <a class="hire" href="https://soccentric.com/?contact=1" data-contact aria-label="Contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>Contact</span></a>
+      <button class="theme" type="button" aria-label="Switch between dark and light theme" title="Dark / light theme"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
+      <button class="menu" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="navlinks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </nav>
+  </div>
+</header>
+
 <main id="main">
-<div class="hero"><canvas class="hero3d" data-anim="hub" aria-hidden="true" style="position:absolute;right:0;top:50%;width:640px;height:640px;transform:translateY(-50%);opacity:0;pointer-events:none"></canvas><div class="wrap"><div class="eyebrow">SoCcentric · Open Embedded Platforms</div>
-<h1>Open platform for <em>embedded systems</em></h1>
-<p class="lead">Hardware, OS, RTOS, management, fleet and IV&amp;V for embedded Linux and STM32 products, from reference design to the factory floor, across 10 silicon platforms. Free under AGPL-3.0, with a commercial license for products.</p>
-<div class="chips"><span>AGPL-3.0 · commercial license</span><span>10 platforms</span><span>Linux &amp; MCU</span></div>
-<div class="btns"><a class="btn primary" href="#platforms">Explore platforms</a><a class="btn" href="#arch">Architecture</a></div></div></div>
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <div class="eyebrow">SoCcentric · Open embedded platforms</div>
+        <h1>Open platform for <em>embedded systems</em></h1>
+        <p class="lead">Hardware, OS, RTOS, management, fleet and IV&amp;V for embedded Linux and STM32 products, from reference design to the factory floor, across 10 silicon platforms. Free under AGPL-3.0, with a commercial license for products.</p>
+        <div class="chips"><span>AGPL-3.0 · commercial license</span><span>10 platforms</span><span>Linux &amp; MCU</span></div>
+        <div class="btns"><a class="btn primary" href="#platforms">Explore platforms</a><a class="btn" href="#arch">Architecture</a></div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <svg class="pcb" viewBox="0 0 380 340" role="presentation">
+        <rect class="pcb-board" x="16" y="12" width="348" height="316" rx="14"/>
+        <rect class="pcb-inner" x="18.5" y="14.5" width="343" height="311" rx="12"/>
+        <g class="pcb-holes">
+          <circle cx="36" cy="32" r="4"/><circle cx="344" cy="32" r="4"/>
+          <circle cx="36" cy="308" r="4"/><circle cx="344" cy="308" r="4"/>
+        </g>
+        <text class="pcb-meta" x="52" y="36">Reference platform</text>
 
-<section id="story"><div class="wrap"><div class="why-grid"><div>
-<h2>Why this <em>exists</em></h2>
-<p>After 25+ years in embedded systems (10+ in consulting), we kept rebuilding the same foundation for every client: board and enclosure design, OS bring-up, multi-stage and secure boot, OTA, real-time firmware, fleet management, and factory testing.</p>
-<p>We built that base once, as modular, reusable code, with a separate repository for each processor family. Teams get to product features, hardening and release sooner.</p></div>
-<blockquote class="pull">Build the foundation once. Spend your time on the product.<cite>25+ years in embedded systems</cite></blockquote></div></div></section>
+        <g class="pcb-traces">
+          <path class="bed" d="M148 110 H166 L214 62 H220"/><path class="wire" d="M148 110 H166 L214 62 H220"/>
+          <path class="bed" d="M148 126 H172 L199 99 H220"/><path class="wire" d="M148 126 H172 L199 99 H220"/>
+          <path class="bed" d="M148 142 H178 L184 136 H220"/><path class="wire" d="M148 142 H178 L184 136 H220"/>
+          <path class="bed" d="M148 158 H174 L189 173 H220"/><path class="wire" d="M148 158 H174 L189 173 H220"/>
+          <path class="bed" d="M148 174 H166 L202 210 H220"/><path class="wire" d="M148 174 H166 L202 210 H220"/>
+          <path class="bed" d="M148 190 H154 L211 247 H220"/><path class="wire" d="M148 190 H154 L211 247 H220"/>
+        </g>
 
-<section id="what"><div class="wrap"><h2>What you <em>get</em></h2><p class="sub">Six layers, from the board to the factory floor. Adopt the whole platform or single layers.</p>
-<div class="pillars"><div><b>Hardware</b><p>Open electrical and mechanical reference designs, one repository per platform.</p></div><div><b>OS</b><p>Yocto-based embedded Linux with A/B OTA and secure boot.</p></div><div><b>RTOS</b><p>Real-time firmware on Zephyr, FreeRTOS, Embassy (Rust) and bare metal.</p></div><div><b>Management</b><p>HAL, middleware, instrumentation and web-based configuration.</p></div><div><b>Fleet</b><p>Remote fleet management with OTA and telemetry.</p></div><div><b>IV&amp;V</b><p>Verification and validation, end-of-line testing and factory provisioning.</p></div></div>
-</div></section>
+        <g class="pcb-node">
+          <rect x="220" y="48" width="132" height="28" rx="6"/><circle cx="230" cy="62" r="2"/><text x="238" y="62" dominant-baseline="central">Hardware</text>
+        </g>
+        <g class="pcb-node">
+          <rect x="220" y="85" width="132" height="28" rx="6"/><circle cx="230" cy="99" r="2"/><text x="238" y="99" dominant-baseline="central">OS</text>
+        </g>
+        <g class="pcb-node">
+          <rect x="220" y="122" width="132" height="28" rx="6"/><circle cx="230" cy="136" r="2"/><text x="238" y="136" dominant-baseline="central">RTOS</text>
+        </g>
+        <g class="pcb-node">
+          <rect x="220" y="159" width="132" height="28" rx="6"/><circle cx="230" cy="173" r="2"/><text x="238" y="173" dominant-baseline="central">Management</text>
+        </g>
+        <g class="pcb-node">
+          <rect x="220" y="196" width="132" height="28" rx="6"/><circle cx="230" cy="210" r="2"/><text x="238" y="210" dominant-baseline="central">Fleet</text>
+        </g>
+        <g class="pcb-node">
+          <rect x="220" y="233" width="132" height="28" rx="6"/><circle cx="230" cy="247" r="2"/><text x="238" y="247" dominant-baseline="central">IV&amp;V</text>
+        </g>
 
-<section id="open"><div class="wrap"><div class="two">
-<div><h2>An open <em>platform</em></h2><p>Every platform is free under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</a> for education, research, evaluation and open projects. Bug reports and contributions from the community go into every release.</p><p>Shipping a product and keeping your source closed? A <a href="mailto:sandesh@soccentric.com?subject=Commercial%20license">commercial license</a> covers that, with support from the engineers who built it.</p></div>
-<div><h2>Who it's <em>for</em></h2><ul class="ticks"><li>Startups and mid-sized companies launching new embedded products</li><li>Teams migrating legacy systems to a modular, updatable base</li><li>In-house engineering teams wanting a proven starting point they can own</li></ul></div></div></div></section>
+        <g class="pcb-soc">
+          <g class="soc-pins">
+            <rect x="39" y="107.5" width="9" height="5" rx="1"/><rect x="39" y="123.5" width="9" height="5" rx="1"/><rect x="39" y="139.5" width="9" height="5" rx="1"/><rect x="39" y="155.5" width="9" height="5" rx="1"/><rect x="39" y="171.5" width="9" height="5" rx="1"/><rect x="39" y="187.5" width="9" height="5" rx="1"/>
+            <rect x="140" y="107.5" width="9" height="5" rx="1"/><rect x="140" y="123.5" width="9" height="5" rx="1"/><rect x="140" y="139.5" width="9" height="5" rx="1"/><rect x="140" y="155.5" width="9" height="5" rx="1"/><rect x="140" y="171.5" width="9" height="5" rx="1"/><rect x="140" y="187.5" width="9" height="5" rx="1"/>
+            <rect x="55.5" y="93" width="5" height="9" rx="1"/><rect x="71.5" y="93" width="5" height="9" rx="1"/><rect x="87.5" y="93" width="5" height="9" rx="1"/><rect x="103.5" y="93" width="5" height="9" rx="1"/><rect x="119.5" y="93" width="5" height="9" rx="1"/><rect x="135.5" y="93" width="5" height="9" rx="1"/>
+            <rect x="55.5" y="194" width="5" height="9" rx="1"/><rect x="71.5" y="194" width="5" height="9" rx="1"/><rect x="87.5" y="194" width="5" height="9" rx="1"/><rect x="103.5" y="194" width="5" height="9" rx="1"/><rect x="119.5" y="194" width="5" height="9" rx="1"/><rect x="135.5" y="194" width="5" height="9" rx="1"/>
+          </g>
+          <rect class="soc-pkg" x="48" y="102" width="92" height="92" rx="6"/>
+          <rect class="soc-die" x="62" y="116" width="64" height="64" rx="3"/>
+          <g class="soc-mark">
+            <rect class="soc-mark-box" x="79" y="131" width="34" height="34" rx="5"/>
+            <rect class="soc-mark-die" x="89" y="141" width="14" height="14" rx="2"/>
+            <path class="soc-mark-pins" d="M87 124v7M97 124v7M107 124v7M87 172v-7M97 172v-7M107 172v-7M73 142h7M73 152h7M73 162h7M113 142h-7M113 152h-7M113 162h-7"/>
+          </g>
+          <text class="pcb-meta" x="94" y="216" text-anchor="middle">SoC</text>
+        </g>
 
-<section id="arch"><div class="wrap"><h2>How it fits <em>together</em></h2><p class="sub">Four paths to hardware: HQ and WebConfig route through Instrumentation and HAL; Dashboard/Server and PySDK drive Client and HAL.</p>
-<p class="arch-hint" aria-hidden="true">Swipe sideways to see the whole diagram →</p><figure class="arch"><svg class="arch-svg" viewBox="0 0 1000 846" role="img" aria-labelledby="arch-t arch-d"><title id="arch-t">Platform architecture</title><desc id="arch-d">Four paths down to the hardware. Dedicated browser clients connect to HQ, WebConfig, and Dashboard. HQ and WebConfig route through Instrumentation and HAL to the OS and hardware; Dashboard through Server and Client, or PySDK GUI directly through Client, route through HAL to the OS and hardware.</desc><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1.6L8.5 5L1 8.4L2.8 5z" class="ah"/></marker><marker id="ah-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1 1.6L8.5 5L1 8.4L2.8 5z" class="ah-on"/></marker></defs><g class="zone-g"><text class="zone" x="40" y="24">Off the device</text></g><rect class="device" x="20" y="330" width="960" height="496" rx="6"/><g class="zone-g"><circle class="zdot live" cx="43" cy="350.5" r="2.5"/><text class="zone" x="52" y="354">On the device · Your board</text></g><g class="node" data-node="browser-hq"><rect class="pill" x="87" y="42" width="116" height="30" rx="4"/><rect class="bic" x="100" y="50" width="16" height="14" rx="2.5"/><line class="bic" x1="100" y1="54.5" x2="116" y2="54.5"/><circle class="bid" cx="103.2" cy="52.3" r="0.8"/><circle class="bid" cx="106.2" cy="52.3" r="0.8"/><circle class="bid" cx="109.2" cy="52.3" r="0.8"/><text class="pill-t" x="157" y="61">Browser</text></g><g class="node" data-node="browser-cfg"><rect class="pill" x="327" y="42" width="116" height="30" rx="4"/><rect class="bic" x="340" y="50" width="16" height="14" rx="2.5"/><line class="bic" x1="340" y1="54.5" x2="356" y2="54.5"/><circle class="bid" cx="343.2" cy="52.3" r="0.8"/><circle class="bid" cx="346.2" cy="52.3" r="0.8"/><circle class="bid" cx="349.2" cy="52.3" r="0.8"/><text class="pill-t" x="397" y="61">Browser</text></g><g class="node" data-node="browser-dash"><rect class="pill" x="562" y="42" width="116" height="30" rx="4"/><rect class="bic" x="575" y="50" width="16" height="14" rx="2.5"/><line class="bic" x1="575" y1="54.5" x2="591" y2="54.5"/><circle class="bid" cx="578.2" cy="52.3" r="0.8"/><circle class="bid" cx="581.2" cy="52.3" r="0.8"/><circle class="bid" cx="584.2" cy="52.3" r="0.8"/><text class="pill-t" x="632" y="61">Browser</text></g><g class="edge-g" data-from="browser-hq" data-to="HQ"><line class="edge" x1="145" y1="72" x2="145" y2="124" marker-end="url(#ah)"/><line class="edge-pulse" x1="145" y1="72" x2="145" y2="124"/><circle class="pin" cx="145" cy="72" r="1.8"/><text text-anchor="middle" class="edge-t" x="145" y="102">HTTPS</text></g><g class="edge-g" data-from="browser-cfg" data-to="Configuration"><line class="edge" x1="385" y1="72" x2="385" y2="374" marker-end="url(#ah)"/><line class="edge-pulse" x1="385" y1="72" x2="385" y2="374"/><circle class="pin" cx="385" cy="72" r="1.8"/><text text-anchor="middle" class="edge-t" x="385" y="227">HTTPS</text></g><g class="edge-g" data-from="browser-dash" data-to="Dashboard"><line class="edge" x1="620" y1="72" x2="620" y2="124" marker-end="url(#ah)"/><line class="edge-pulse" x1="620" y1="72" x2="620" y2="124"/><circle class="pin" cx="620" cy="72" r="1.8"/><text text-anchor="middle" class="edge-t" x="620" y="102">HTTPS</text></g><g class="edge-g" data-from="HQ" data-to="Instrumentation"><line class="edge" x1="145" y1="184" x2="145" y2="482" marker-end="url(#ah)"/><line class="edge-pulse" x1="145" y1="184" x2="145" y2="482"/><circle class="pin" cx="145" cy="184" r="1.8"/><text text-anchor="middle" class="edge-t" x="145" y="296">agent gRPC</text></g><g class="edge-g" data-from="Dashboard" data-to="Server"><line class="edge" x1="620" y1="184" x2="620" y2="238" marker-end="url(#ah)"/><line class="edge-pulse" x1="620" y1="184" x2="620" y2="238"/><circle class="pin" cx="620" cy="184" r="1.8"/><text text-anchor="middle" class="edge-t" x="620" y="215">REST + SSE</text></g><g class="edge-g" data-from="Server" data-to="Client"><line class="edge" x1="620" y1="298" x2="620" y2="482" marker-end="url(#ah)"/><line class="edge-pulse" x1="620" y1="298" x2="620" y2="482"/><circle class="pin" cx="620" cy="298" r="1.8"/><text text-anchor="middle" class="edge-t" x="620" y="400">gRPC streams</text></g><g class="edge-g" data-from="PySDK" data-to="Client"><line class="edge" x1="855" y1="96" x2="855" y2="482" marker-end="url(#ah)"/><line class="edge-pulse" x1="855" y1="96" x2="855" y2="482"/><circle class="pin" cx="855" cy="96" r="1.8"/><text text-anchor="middle" class="edge-t" x="855" y="293">gRPC</text></g><g class="edge-g" data-from="Configuration" data-to="Instrumentation"><line class="edge" x1="385" y1="432" x2="385" y2="482" marker-end="url(#ah)"/><line class="edge-pulse" x1="385" y1="432" x2="385" y2="482"/><circle class="pin" cx="385" cy="432" r="1.8"/><text text-anchor="middle" class="edge-t" x="385" y="461">local IPC</text></g><g class="edge-g" data-from="Instrumentation" data-to="HAL"><line class="edge" x1="265" y1="540" x2="265" y2="584" marker-end="url(#ah)"/><line class="edge-pulse" x1="265" y1="540" x2="265" y2="584"/><circle class="pin" cx="265" cy="540" r="1.8"/></g><g class="edge-g" data-from="Client" data-to="HAL"><line class="edge" x1="740" y1="540" x2="740" y2="584" marker-end="url(#ah)"/><line class="edge-pulse" x1="740" y1="540" x2="740" y2="584"/><circle class="pin" cx="740" cy="540" r="1.8"/></g><g class="edge-g" data-from="HAL" data-to="OS"><line class="edge" x1="500" y1="634" x2="500" y2="678" marker-end="url(#ah)"/><line class="edge-pulse" x1="500" y1="634" x2="500" y2="678"/><circle class="pin" cx="500" cy="634" r="1.8"/></g><g class="edge-g" data-from="OS" data-to="Hardware"><line class="edge" x1="500" y1="728" x2="500" y2="772" marker-end="url(#ah)"/><line class="edge-pulse" x1="500" y1="728" x2="500" y2="772"/><circle class="pin" cx="500" cy="728" r="1.8"/></g><g class="node" data-node="PySDK"><rect class="box vv" x="750" y="38" width="210" height="58" rx="4"/><circle class="tag vv" cx="766" cy="67" r="2.6"/><text text-anchor="middle" class="bt" x="855" y="63">PySDK GUI</text><text text-anchor="middle" class="bs" x="855" y="81">Python SDK &amp; GUI</text></g><g class="node" data-node="HQ"><rect class="box prod" x="40" y="126" width="210" height="58" rx="4"/><circle class="tag prod" cx="56" cy="155" r="2.6"/><text text-anchor="middle" class="bt" x="145" y="151">HQ</text><text text-anchor="middle" class="bs" x="145" y="169">fleet management</text></g><g class="node" data-node="Dashboard"><rect class="box vv" x="520" y="126" width="200" height="58" rx="4"/><circle class="tag vv" cx="536" cy="155" r="2.6"/><text text-anchor="middle" class="bt" x="620" y="151">Dashboard</text><text text-anchor="middle" class="bs" x="620" y="169">validation console</text></g><g class="node" data-node="Server"><rect class="box vv" x="520" y="240" width="200" height="58" rx="4"/><circle class="tag vv" cx="536" cy="269" r="2.6"/><text text-anchor="middle" class="bt" x="620" y="265">Server</text><text text-anchor="middle" class="bs" x="620" y="283">validation backend</text></g><g class="node" data-node="Configuration"><rect class="box prod" x="280" y="376" width="210" height="56" rx="4"/><circle class="tag prod" cx="296" cy="404" r="2.6"/><text text-anchor="middle" class="bt" x="385" y="401">WebConfig</text><text text-anchor="middle" class="bs" x="385" y="419">WebConfig UI + daemon</text></g><g class="node" data-node="Instrumentation"><rect class="box prod" x="40" y="484" width="450" height="56" rx="4"/><circle class="tag prod" cx="56" cy="512" r="2.6"/><text text-anchor="middle" class="bt" x="265" y="509">Instrumentation</text><text text-anchor="middle" class="bs" x="265" y="527">on-device management &amp; observability</text></g><g class="node" data-node="Client"><rect class="box vv" x="520" y="484" width="440" height="56" rx="4"/><circle class="tag vv" cx="536" cy="512" r="2.6"/><text text-anchor="middle" class="bt" x="740" y="509">Client</text><text text-anchor="middle" class="bs" x="740" y="527">gRPC validation daemon</text></g><g class="node" data-node="HAL"><rect class="box vv" x="40" y="586" width="920" height="48" rx="4"/><circle class="tag vv" cx="56" cy="610" r="2.6"/><text text-anchor="middle" class="bt" x="500" y="607">HAL</text><text text-anchor="middle" class="bs" x="500" y="623">hardware abstraction layer</text></g><g class="node" data-node="OS"><rect class="box prod" x="40" y="680" width="920" height="48" rx="4"/><circle class="tag prod" cx="56" cy="704" r="2.6"/><text text-anchor="middle" class="bt" x="500" y="701">OS</text><text text-anchor="middle" class="bs" x="500" y="717">Yocto + kas image</text></g><g class="node" data-node="OS"><rect class="box prod inner" x="734" y="685" width="214" height="38" rx="3"/><circle class="tag prod" cx="750" cy="704" r="2.6"/><text text-anchor="middle" class="bt sm" x="841" y="704">meta layer</text><text text-anchor="middle" class="bs" x="841" y="717">BSP / board layer</text></g><g class="node" data-node="Hardware"><rect class="box prod" x="40" y="774" width="920" height="42" rx="4"/><circle class="tag prod" cx="56" cy="795" r="2.6"/><text text-anchor="middle" class="bt" x="500" y="795">Hardware</text><text text-anchor="middle" class="bs" x="500" y="811">target board: schematics, BOM, I/O</text></g></svg></figure><div class="legend"><span class="lg prod">Production: OS, management, WebConfig, HQ</span><span class="lg vv">IV&amp;V: HAL, Client, Server, Dashboard, PySDK</span></div></div></section>
+        <g class="pcb-parts">
+          <g transform="translate(52 250)"><rect class="cap" x="-8" y="-4" width="16" height="8" rx="1"/><rect class="cap-end" x="-11" y="-5" width="4" height="10" rx="1"/><rect class="cap-end" x="7" y="-5" width="4" height="10" rx="1"/></g>
+          <g transform="translate(82 250)"><rect class="cap" x="-8" y="-4" width="16" height="8" rx="1"/><rect class="cap-end" x="-11" y="-5" width="4" height="10" rx="1"/><rect class="cap-end" x="7" y="-5" width="4" height="10" rx="1"/></g>
+          <circle class="via" cx="112" cy="250" r="3"/><circle class="via" cx="128" cy="250" r="3"/><circle class="via" cx="144" cy="250" r="3"/>
+        </g>
 
-<section id="notes"><div class="wrap"><h2>Engineering <em>notes</em></h2><p class="sub">Core design decisions behind the platforms.</p><div class="notes"><article class="note"><h3>Dedicated per silicon, uniform by design</h3><p>Each processor family lives in its own GitHub organization and repository set, keeping every workspace focused on a single target. All nine Linux platforms share the same eleven-repo layout, Makefile interface, and WebConfig engine.</p><ul><li>Dedicated org and site per silicon family</li><li>Same 11-repo layout and Makefile workflow</li><li>Hardware specifics isolated to manifests and BSPs</li></ul></article><article class="note"><h3>Fail-safe boot and OTA updates</h3><p>Linux platforms pair multi-stage boot with signed SWUpdate A/B images. On STM32, Lyra&#x27;s ~28 KB bootloader verifies ECDSA P-256 signatures before erase and on every boot, rolling back after three failed trials without burning OTP.</p><ul><li>Dual-slot A/B updates on Linux and STM32</li><li>Signature check before erase and at boot</li><li>Watchdog trial boot and non-OTP anti-rollback</li></ul></article><article class="note"><h3>Validation on the shipping stack</h3><p>The V&amp;V stack runs directly on the production OS and HAL. An on-device gRPC daemon sequences tests and spools results locally across disconnects, streaming live to the Server, Dashboard, and PySDK.</p><ul><li>C++17 HAL and gRPC daemon on production images</li><li>Durable local spool survives network drops</li><li>Live Dashboard streams and scriptable PySDK</li></ul></article></div></div></section>
+        <text class="pcb-meta" x="190" y="300" text-anchor="middle">10 silicon platforms</text>
+        <g class="pcb-fingers">
+          <rect x="103" y="314" width="12" height="14" rx="2"/><rect x="121" y="314" width="12" height="14" rx="2"/><rect x="139" y="314" width="12" height="14" rx="2"/><rect x="157" y="314" width="12" height="14" rx="2"/><rect x="175" y="314" width="12" height="14" rx="2"/><rect x="193" y="314" width="12" height="14" rx="2"/><rect x="211" y="314" width="12" height="14" rx="2"/><rect x="229" y="314" width="12" height="14" rx="2"/><rect x="247" y="314" width="12" height="14" rx="2"/><rect x="265" y="314" width="12" height="14" rx="2"/>
+        </g>
+      </svg>
+      </div>
+    </div>
+  </div>
 
-<section id="platforms"><div class="wrap"><h2>Platforms</h2><p class="sub">One dedicated GitHub org and site per silicon family, built on the same architecture.</p><div class="grid"><a class="card" href="https://soccentric-acadia.github.io/"><b>Acadia</b><span>Raspberry Pi (Broadcom)</span><i class="cpitch">Covers <em>Pi 3, 4, 5, CM4 and CM5</em>.</i><em>Embedded Linux</em></a><a class="card" href="https://soccentric-arches.github.io/"><b>Arches</b><span>NVIDIA Jetson</span><i class="cpitch">Covers <em>TX2, Xavier, Orin and Thor</em>.</i><em>Embedded Linux</em></a><a class="card" href="https://soccentric-joshua.github.io/"><b>Joshua</b><span>Texas Instruments Sitara</span><i class="cpitch">Covers <em>AM62x and BeagleBoard</em>.</i><em>Embedded Linux</em></a><a class="card" href="https://soccentric-pinnacle.github.io/"><b>Pinnacle</b><span>NXP i.MX</span><i class="cpitch">Covers <em>the i.MX family, including i.MX 93</em>.</i><em>Embedded Linux</em></a><a class="card" href="https://soccentric-sequoia.github.io/"><b>Sequoia</b><span>Intel x86</span><i class="cpitch">Covers <em>x86-64</em>.</i><em>Embedded Linux</em></a><a class="card" href="https://soccentric-zion.github.io/"><b>Zion</b><span>AMD Xilinx Zynq</span><i class="cpitch">Covers <em>Zynq-7000, MPSoC, Versal and Kria</em>.</i><em>Embedded Linux</em></a><a class="card" href="https://soccentric-orion.github.io/"><b>Orion</b><span>STMicroelectronics STM32MP1 / MP2</span><i class="cpitch">Covers <em>STM32MP1 and MP2</em>.</i><em>Embedded Linux</em></a><a class="card" href="https://soccentric-polaris.github.io/"><b>Polaris</b><span>Renesas RZ/G2L / RZ/V2L</span><i class="cpitch">Covers <em>RZ/G2L and RZ/V2L</em>.</i><em>Embedded Linux</em></a><a class="card" href="https://soccentric-vela.github.io/"><b>Vela</b><span>Qualcomm Snapdragon</span><i class="cpitch">Covers <em>QRB5165</em>.</i><em>Embedded Linux</em></a><a class="card" href="https://soccentric-lyra.github.io/"><b>Lyra</b><span>STMicroelectronics STM32 (MCU)</span><i class="cpitch">Covers <em>STM32 microcontrollers</em>.</i><em>MCU firmware</em></a></div></div></section>
+  <section id="story"><div class="wrap"><div class="why-grid">
+    <div>
+      <h2>Why this <em>exists</em></h2>
+      <p>After 25+ years in embedded systems (10+ in consulting), we kept rebuilding the same foundation for every client: board and enclosure design, OS bring-up, multi-stage and secure boot, OTA, real-time firmware, fleet management, and factory testing.</p>
+      <p>We built that base once, as modular, reusable code, with a separate repository for each processor family. Teams get to product features, hardening and release sooner.</p>
+    </div>
+    <blockquote class="pull">Build the foundation once. Spend your time on the product.<cite>25+ years in embedded systems</cite></blockquote>
+  </div></div></section>
 
-<section id="work"><div class="wrap"><h2>Need a <em>hand</em>?</h2><p class="sub">Free under AGPL-3.0. We sell commercial licenses, porting, custom hardware design and long-term support.</p>
-<div class="pillars four">
-<div><b>Porting &amp; bring-up</b><p>BSP, bootloader, device trees, and drivers for your custom board.</p></div>
-<div><b>Platform tailoring</b><p>OS image, secure boot, OTA, WebConfig, and instrumentation setup.</p></div>
-<div><b>Hardware design</b><p>Custom boards and enclosures, starting from our open reference designs.</p></div>
-<div><b>Support</b><p>Long-term support and maintenance in production, plus design reviews and debugging.</p></div></div>
-<div class="closing"><h3>Collaborating with <em>SoCcentric</em></h3>
-<p class="lead">Evaluating a platform, porting to custom hardware, or need extra embedded hands? Send us an email.</p>
-<div class="btns"><a class="btn primary" href="mailto:sandesh@soccentric.com?subject=Collaborating%20on%20an%20embedded%20platform">Email SoCcentric</a><a class="btn" href="mailto:sandesh@soccentric.com?subject=Commercial%20license">Commercial license</a></div><p class="who">SoCcentric · Sandesh Ghimire · 25+ years in embedded systems</p></div></div></section>
+  <section id="what"><div class="wrap">
+    <h2>What you <em>get</em></h2>
+    <p class="sub">Six layers, from the board to the factory floor. Adopt the whole platform or single layers.</p>
+    <div class="pillars">
+      <div><b>Hardware</b><p>Open electrical and mechanical reference designs, one repository per platform.</p></div>
+      <div><b>OS</b><p>Yocto-based embedded Linux with A/B OTA and secure boot.</p></div>
+      <div><b>RTOS</b><p>Real-time firmware on Zephyr, FreeRTOS, Embassy (Rust) and bare metal.</p></div>
+      <div><b>Management</b><p>HAL, middleware, instrumentation and web-based configuration.</p></div>
+      <div><b>Fleet</b><p>Remote fleet management with OTA and telemetry.</p></div>
+      <div><b>IV&amp;V</b><p>Verification and validation, end-of-line testing and factory provisioning.</p></div>
+    </div>
+  </div></section>
 
+  <section id="open"><div class="wrap"><div class="two">
+    <div>
+      <h2>An open <em>platform</em></h2>
+      <p>Every platform is free under the <a href="https://www.gnu.org/licenses/agpl-3.0.html">GNU AGPL-3.0</a> for education, research, evaluation and open projects. Bug reports and contributions from the community go into every release.</p>
+      <p>Shipping a product and keeping your source closed? A <a href="mailto:sandesh@soccentric.com?subject=Commercial%20license">commercial license</a> covers that, with support from the engineers who built it.</p>
+    </div>
+    <div>
+      <h2>Who it's <em>for</em></h2>
+      <ul class="ticks"><li>Startups and mid-sized companies launching new embedded products</li><li>Teams migrating legacy systems to a modular, updatable base</li><li>In-house engineering teams wanting a proven starting point they can own</li></ul>
+    </div>
+  </div></div></section>
 
+  <section id="arch"><div class="wrap">
+    <h2>How it fits <em>together</em></h2>
+    <p class="sub">Four paths to hardware: HQ and WebConfig route through Instrumentation and HAL; Dashboard/Server and PySDK drive Client and HAL.</p>
+    <p class="arch-hint" aria-hidden="true">Swipe sideways to see the whole diagram →</p>
+    <figure class="arch"><svg class="arch-svg" viewBox="0 0 1000 846" role="img" aria-labelledby="arch-t arch-d"><title id="arch-t">Platform architecture</title><desc id="arch-d">Four paths down to the hardware. Dedicated browser clients connect to HQ, WebConfig, and Dashboard. HQ and WebConfig route through Instrumentation and HAL to the OS and hardware; Dashboard through Server and Client, or PySDK GUI directly through Client, route through HAL to the OS and hardware.</desc><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 1.6L8.5 5L1 8.4L2.8 5z" class="ah"/></marker><marker id="ah-on" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto-start-reverse"><path d="M1 1.6L8.5 5L1 8.4L2.8 5z" class="ah-on"/></marker></defs><g class="zone-g"><text class="zone" x="40" y="24">Off the device</text></g><rect class="device" x="20" y="330" width="960" height="496" rx="6"/><g class="zone-g"><circle class="zdot live" cx="43" cy="350.5" r="2.5"/><text class="zone" x="52" y="354">On the device · Your board</text></g><g class="node" data-node="browser-hq"><rect class="pill" x="87" y="42" width="116" height="30" rx="4"/><rect class="bic" x="100" y="50" width="16" height="14" rx="2.5"/><line class="bic" x1="100" y1="54.5" x2="116" y2="54.5"/><circle class="bid" cx="103.2" cy="52.3" r="0.8"/><circle class="bid" cx="106.2" cy="52.3" r="0.8"/><circle class="bid" cx="109.2" cy="52.3" r="0.8"/><text class="pill-t" x="157" y="61">Browser</text></g><g class="node" data-node="browser-cfg"><rect class="pill" x="327" y="42" width="116" height="30" rx="4"/><rect class="bic" x="340" y="50" width="16" height="14" rx="2.5"/><line class="bic" x1="340" y1="54.5" x2="356" y2="54.5"/><circle class="bid" cx="343.2" cy="52.3" r="0.8"/><circle class="bid" cx="346.2" cy="52.3" r="0.8"/><circle class="bid" cx="349.2" cy="52.3" r="0.8"/><text class="pill-t" x="397" y="61">Browser</text></g><g class="node" data-node="browser-dash"><rect class="pill" x="562" y="42" width="116" height="30" rx="4"/><rect class="bic" x="575" y="50" width="16" height="14" rx="2.5"/><line class="bic" x1="575" y1="54.5" x2="591" y2="54.5"/><circle class="bid" cx="578.2" cy="52.3" r="0.8"/><circle class="bid" cx="581.2" cy="52.3" r="0.8"/><circle class="bid" cx="584.2" cy="52.3" r="0.8"/><text class="pill-t" x="632" y="61">Browser</text></g><g class="edge-g" data-from="browser-hq" data-to="HQ"><line class="edge" x1="145" y1="72" x2="145" y2="124" marker-end="url(#ah)"/><line class="edge-pulse" x1="145" y1="72" x2="145" y2="124"/><circle class="pin" cx="145" cy="72" r="1.8"/><text text-anchor="middle" class="edge-t" x="145" y="102">HTTPS</text></g><g class="edge-g" data-from="browser-cfg" data-to="Configuration"><line class="edge" x1="385" y1="72" x2="385" y2="374" marker-end="url(#ah)"/><line class="edge-pulse" x1="385" y1="72" x2="385" y2="374"/><circle class="pin" cx="385" cy="72" r="1.8"/><text text-anchor="middle" class="edge-t" x="385" y="227">HTTPS</text></g><g class="edge-g" data-from="browser-dash" data-to="Dashboard"><line class="edge" x1="620" y1="72" x2="620" y2="124" marker-end="url(#ah)"/><line class="edge-pulse" x1="620" y1="72" x2="620" y2="124"/><circle class="pin" cx="620" cy="72" r="1.8"/><text text-anchor="middle" class="edge-t" x="620" y="102">HTTPS</text></g><g class="edge-g" data-from="HQ" data-to="Instrumentation"><line class="edge" x1="145" y1="184" x2="145" y2="482" marker-end="url(#ah)"/><line class="edge-pulse" x1="145" y1="184" x2="145" y2="482"/><circle class="pin" cx="145" cy="184" r="1.8"/><text text-anchor="middle" class="edge-t" x="145" y="296">agent gRPC</text></g><g class="edge-g" data-from="Dashboard" data-to="Server"><line class="edge" x1="620" y1="184" x2="620" y2="238" marker-end="url(#ah)"/><line class="edge-pulse" x1="620" y1="184" x2="620" y2="238"/><circle class="pin" cx="620" cy="184" r="1.8"/><text text-anchor="middle" class="edge-t" x="620" y="215">REST + SSE</text></g><g class="edge-g" data-from="Server" data-to="Client"><line class="edge" x1="620" y1="298" x2="620" y2="482" marker-end="url(#ah)"/><line class="edge-pulse" x1="620" y1="298" x2="620" y2="482"/><circle class="pin" cx="620" cy="298" r="1.8"/><text text-anchor="middle" class="edge-t" x="620" y="400">gRPC streams</text></g><g class="edge-g" data-from="PySDK" data-to="Client"><line class="edge" x1="855" y1="96" x2="855" y2="482" marker-end="url(#ah)"/><line class="edge-pulse" x1="855" y1="96" x2="855" y2="482"/><circle class="pin" cx="855" cy="96" r="1.8"/><text text-anchor="middle" class="edge-t" x="855" y="293">gRPC</text></g><g class="edge-g" data-from="Configuration" data-to="Instrumentation"><line class="edge" x1="385" y1="432" x2="385" y2="482" marker-end="url(#ah)"/><line class="edge-pulse" x1="385" y1="432" x2="385" y2="482"/><circle class="pin" cx="385" cy="432" r="1.8"/><text text-anchor="middle" class="edge-t" x="385" y="461">local IPC</text></g><g class="edge-g" data-from="Instrumentation" data-to="HAL"><line class="edge" x1="265" y1="540" x2="265" y2="584" marker-end="url(#ah)"/><line class="edge-pulse" x1="265" y1="540" x2="265" y2="584"/><circle class="pin" cx="265" cy="540" r="1.8"/></g><g class="edge-g" data-from="Client" data-to="HAL"><line class="edge" x1="740" y1="540" x2="740" y2="584" marker-end="url(#ah)"/><line class="edge-pulse" x1="740" y1="540" x2="740" y2="584"/><circle class="pin" cx="740" cy="540" r="1.8"/></g><g class="edge-g" data-from="HAL" data-to="OS"><line class="edge" x1="500" y1="634" x2="500" y2="678" marker-end="url(#ah)"/><line class="edge-pulse" x1="500" y1="634" x2="500" y2="678"/><circle class="pin" cx="500" cy="634" r="1.8"/></g><g class="edge-g" data-from="OS" data-to="Hardware"><line class="edge" x1="500" y1="728" x2="500" y2="772" marker-end="url(#ah)"/><line class="edge-pulse" x1="500" y1="728" x2="500" y2="772"/><circle class="pin" cx="500" cy="728" r="1.8"/></g><g class="node" data-node="PySDK"><rect class="box vv" x="750" y="38" width="210" height="58" rx="4"/><circle class="tag vv" cx="766" cy="67" r="2.6"/><text text-anchor="middle" class="bt" x="855" y="63">PySDK GUI</text><text text-anchor="middle" class="bs" x="855" y="81">Python SDK &amp; GUI</text></g><g class="node" data-node="HQ"><rect class="box prod" x="40" y="126" width="210" height="58" rx="4"/><circle class="tag prod" cx="56" cy="155" r="2.6"/><text text-anchor="middle" class="bt" x="145" y="151">HQ</text><text text-anchor="middle" class="bs" x="145" y="169">fleet management</text></g><g class="node" data-node="Dashboard"><rect class="box vv" x="520" y="126" width="200" height="58" rx="4"/><circle class="tag vv" cx="536" cy="155" r="2.6"/><text text-anchor="middle" class="bt" x="620" y="151">Dashboard</text><text text-anchor="middle" class="bs" x="620" y="169">validation console</text></g><g class="node" data-node="Server"><rect class="box vv" x="520" y="240" width="200" height="58" rx="4"/><circle class="tag vv" cx="536" cy="269" r="2.6"/><text text-anchor="middle" class="bt" x="620" y="265">Server</text><text text-anchor="middle" class="bs" x="620" y="283">validation backend</text></g><g class="node" data-node="Configuration"><rect class="box prod" x="280" y="376" width="210" height="56" rx="4"/><circle class="tag prod" cx="296" cy="404" r="2.6"/><text text-anchor="middle" class="bt" x="385" y="401">WebConfig</text><text text-anchor="middle" class="bs" x="385" y="419">WebConfig UI + daemon</text></g><g class="node" data-node="Instrumentation"><rect class="box prod" x="40" y="484" width="450" height="56" rx="4"/><circle class="tag prod" cx="56" cy="512" r="2.6"/><text text-anchor="middle" class="bt" x="265" y="509">Instrumentation</text><text text-anchor="middle" class="bs" x="265" y="527">on-device management &amp; observability</text></g><g class="node" data-node="Client"><rect class="box vv" x="520" y="484" width="440" height="56" rx="4"/><circle class="tag vv" cx="536" cy="512" r="2.6"/><text text-anchor="middle" class="bt" x="740" y="509">Client</text><text text-anchor="middle" class="bs" x="740" y="527">gRPC validation daemon</text></g><g class="node" data-node="HAL"><rect class="box vv" x="40" y="586" width="920" height="48" rx="4"/><circle class="tag vv" cx="56" cy="610" r="2.6"/><text text-anchor="middle" class="bt" x="500" y="607">HAL</text><text text-anchor="middle" class="bs" x="500" y="623">hardware abstraction layer</text></g><g class="node" data-node="OS"><rect class="box prod" x="40" y="680" width="920" height="48" rx="4"/><circle class="tag prod" cx="56" cy="704" r="2.6"/><text text-anchor="middle" class="bt" x="500" y="701">OS</text><text text-anchor="middle" class="bs" x="500" y="717">Yocto + kas image</text></g><g class="node" data-node="OS"><rect class="box prod inner" x="734" y="685" width="214" height="38" rx="3"/><circle class="tag prod" cx="750" cy="704" r="2.6"/><text text-anchor="middle" class="bt sm" x="841" y="704">meta layer</text><text text-anchor="middle" class="bs" x="841" y="717">BSP / board layer</text></g><g class="node" data-node="Hardware"><rect class="box prod" x="40" y="774" width="920" height="42" rx="4"/><circle class="tag prod" cx="56" cy="795" r="2.6"/><text text-anchor="middle" class="bt" x="500" y="795">Hardware</text><text text-anchor="middle" class="bs" x="500" y="811">target board: schematics, BOM, I/O</text></g></svg></figure>
+    <div class="legend"><span class="lg prod">Production: OS, management, WebConfig, HQ</span><span class="lg vv">IV&amp;V: HAL, Client, Server, Dashboard, PySDK</span></div>
+  </div></section>
 
+  <section id="notes"><div class="wrap">
+    <h2>Engineering <em>notes</em></h2>
+    <p class="sub">Core design decisions behind the platforms.</p>
+    <div class="notes">
+      <article class="note"><h3>Dedicated per silicon, uniform by design</h3><p>Each processor family lives in its own GitHub organization and repository set, keeping every workspace focused on a single target. All nine Linux platforms share the same eleven-repo layout, Makefile interface, and WebConfig engine.</p><ul><li>Dedicated org and site per silicon family</li><li>Same 11-repo layout and Makefile workflow</li><li>Hardware specifics isolated to manifests and BSPs</li></ul></article>
+      <article class="note"><h3>Fail-safe boot and OTA updates</h3><p>Linux platforms pair multi-stage boot with signed SWUpdate A/B images. On STM32, Lyra&#x27;s ~28 KB bootloader verifies ECDSA P-256 signatures before erase and on every boot, rolling back after three failed trials without burning OTP.</p><ul><li>Dual-slot A/B updates on Linux and STM32</li><li>Signature check before erase and at boot</li><li>Watchdog trial boot and non-OTP anti-rollback</li></ul></article>
+      <article class="note"><h3>Validation on the shipping stack</h3><p>The V&amp;V stack runs directly on the production OS and HAL. An on-device gRPC daemon sequences tests and spools results locally across disconnects, streaming live to the Server, Dashboard, and PySDK.</p><ul><li>C++17 HAL and gRPC daemon on production images</li><li>Durable local spool survives network drops</li><li>Live Dashboard streams and scriptable PySDK</li></ul></article>
+    </div>
+  </div></section>
+
+  <section id="platforms"><div class="wrap">
+    <h2>Platforms</h2>
+    <p class="sub">One dedicated GitHub org and site per silicon family, built on the same architecture.</p>
+    <div class="grid">
+      <a class="card" href="https://soccentric-acadia.github.io/"><b>Acadia</b><span>Raspberry Pi (Broadcom)</span><i class="cpitch">Covers <em>Pi 3, 4, 5, CM4 and CM5</em>.</i><em>Embedded Linux</em></a>
+      <a class="card" href="https://soccentric-arches.github.io/"><b>Arches</b><span>NVIDIA Jetson</span><i class="cpitch">Covers <em>TX2, Xavier, Orin and Thor</em>.</i><em>Embedded Linux</em></a>
+      <a class="card" href="https://soccentric-joshua.github.io/"><b>Joshua</b><span>Texas Instruments Sitara</span><i class="cpitch">Covers <em>AM62x and BeagleBoard</em>.</i><em>Embedded Linux</em></a>
+      <a class="card" href="https://soccentric-pinnacle.github.io/"><b>Pinnacle</b><span>NXP i.MX</span><i class="cpitch">Covers <em>the i.MX family, including i.MX 93</em>.</i><em>Embedded Linux</em></a>
+      <a class="card" href="https://soccentric-sequoia.github.io/"><b>Sequoia</b><span>Intel x86</span><i class="cpitch">Covers <em>x86-64</em>.</i><em>Embedded Linux</em></a>
+      <a class="card" href="https://soccentric-zion.github.io/"><b>Zion</b><span>AMD Xilinx Zynq</span><i class="cpitch">Covers <em>Zynq-7000, MPSoC, Versal and Kria</em>.</i><em>Embedded Linux</em></a>
+      <a class="card" href="https://soccentric-orion.github.io/"><b>Orion</b><span>STMicroelectronics STM32MP1 / MP2</span><i class="cpitch">Covers <em>STM32MP1 and MP2</em>.</i><em>Embedded Linux</em></a>
+      <a class="card" href="https://soccentric-polaris.github.io/"><b>Polaris</b><span>Renesas RZ/G2L / RZ/V2L</span><i class="cpitch">Covers <em>RZ/G2L and RZ/V2L</em>.</i><em>Embedded Linux</em></a>
+      <a class="card" href="https://soccentric-vela.github.io/"><b>Vela</b><span>Qualcomm Snapdragon</span><i class="cpitch">Covers <em>QRB5165</em>.</i><em>Embedded Linux</em></a>
+      <a class="card" href="https://soccentric-lyra.github.io/"><b>Lyra</b><span>STMicroelectronics STM32 (MCU)</span><i class="cpitch">Covers <em>STM32 microcontrollers</em>.</i><em>MCU firmware</em></a>
+    </div>
+  </div></section>
+
+  <section id="work"><div class="wrap">
+    <h2>Need a <em>hand</em>?</h2>
+    <p class="sub">Free under AGPL-3.0. We sell commercial licenses, porting, custom hardware design and long-term support.</p>
+    <div class="pillars four">
+      <div><b>Porting &amp; bring-up</b><p>BSP, bootloader, device trees, and drivers for your custom board.</p></div>
+      <div><b>Platform tailoring</b><p>OS image, secure boot, OTA, WebConfig, and instrumentation setup.</p></div>
+      <div><b>Hardware design</b><p>Custom boards and enclosures, starting from our open reference designs.</p></div>
+      <div><b>Support</b><p>Long-term support and maintenance in production, plus design reviews and debugging.</p></div>
+    </div>
+    <div class="closing">
+      <h3>Collaborating with <em>SoCcentric</em></h3>
+      <p class="lead">Evaluating a platform, porting to custom hardware, or need extra embedded hands? Send us an email.</p>
+      <div class="btns"><a class="btn primary" href="mailto:sandesh@soccentric.com?subject=Collaborating%20on%20an%20embedded%20platform">Email SoCcentric</a><a class="btn" href="mailto:sandesh@soccentric.com?subject=Commercial%20license">Commercial license</a></div>
+      <p class="who">SoCcentric · Sandesh Ghimire · 25+ years in embedded systems</p>
+    </div>
+  </div></section>
 </main>
-<script>(function(){
-function syncLinks(){var t=document.documentElement.dataset.theme;if(t!=="dark"&&t!=="light")return;
-document.querySelectorAll("a[href]").forEach(function(a){try{var u=new URL(a.href);
-if(u.origin!==location.origin&&/^soccentric(-[a-z0-9-]+)?\.github\.io$/i.test(u.hostname)){
-u.searchParams.set("theme",t);a.href=u.toString()}}catch(e){}})}
-syncLinks();
-document.querySelector("button.theme")?.addEventListener("click",function(){
-var r=document.documentElement,d=r.dataset.theme!=="light",n=d?"light":"dark";
-r.dataset.theme=n;try{localStorage.setItem("theme",n)}catch(e){}syncLinks();dispatchEvent(new Event("themechange"))});
-})();
-document.querySelectorAll(".code .copy").forEach(function(b){b.addEventListener("click",function(){
-var t=b.parentNode.querySelector("code").innerText.split("\n").map(function(l){return l.replace(/\s+#.*$/,"")}).join("\n");
-navigator.clipboard&&navigator.clipboard.writeText(t).then(function(){b.textContent="Copied ✓";b.classList.add("copied");setTimeout(function(){b.textContent="Copy";b.classList.remove("copied")},1600)})})});
-(function(){var h=document.querySelector("header"),m=document.querySelector("button.menu");
-if(m){m.addEventListener("click",function(){var o=h.classList.toggle("open");m.setAttribute("aria-expanded",o)});
-document.querySelectorAll("#navlinks a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");m.setAttribute("aria-expanded","false")})});}
-var links=[].slice.call(document.querySelectorAll('#navlinks a[href^="#"]')).map(function(a){return{a:a,s:document.getElementById(a.getAttribute("href").slice(1))}}).filter(function(x){return x.s}),tick=0,root=document.documentElement;
-function spy(){tick=0;var max=root.scrollHeight-innerHeight;root.style.setProperty("--scroll",max>0?Math.min(1,Math.max(0,scrollY/max)):0);
-var line=innerHeight*0.3,cur=null,end=innerHeight+scrollY>=root.scrollHeight-4;
-links.forEach(function(x){if(x.s.getBoundingClientRect().top<=line)cur=x});if(end&&links.length)cur=links[links.length-1];
-links.forEach(function(x){var on=x===cur;x.a.classList.toggle("active",on);on?x.a.setAttribute("aria-current","true"):x.a.removeAttribute("aria-current")})}
-addEventListener("scroll",function(){if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});addEventListener("resize",spy);spy();})();
-document.querySelectorAll(".arch").forEach(function(f){function e(){f.classList.toggle("end",f.scrollLeft+f.clientWidth>=f.scrollWidth-4)}f.addEventListener("scroll",e,{passive:true});addEventListener("resize",e);e()});
-document.querySelectorAll(".arch-svg").forEach(function(svg){
-var E=[].slice.call(svg.querySelectorAll(".edge-g")).map(function(g){return{g:g,f:g.getAttribute("data-from"),t:g.getAttribute("data-to")}});
-function walk(s,down){var seen={},st=[s];seen[s]=1;while(st.length){var n=st.pop();E.forEach(function(e){var a=down?e.f:e.t,b=down?e.t:e.f;if(a===n&&!seen[b]){seen[b]=1;st.push(b)}})}return seen}
-function on(id){var d=walk(id,1),u=walk(id,0);svg.classList.add("hovering");
-svg.querySelectorAll(".node").forEach(function(n){var k=n.getAttribute("data-node");n.classList.toggle("on",!!(d[k]||u[k]));n.classList.toggle("focus",k===id)});
-E.forEach(function(e){e.g.classList.toggle("on",!!((d[e.f]&&d[e.t])||(u[e.f]&&u[e.t])))})}
-function off(){svg.classList.remove("hovering");svg.querySelectorAll(".on,.focus").forEach(function(x){x.classList.remove("on");x.classList.remove("focus")})}
-svg.querySelectorAll(".node").forEach(function(n){var k=n.getAttribute("data-node");n.addEventListener("mouseenter",function(){on(k)});n.addEventListener("focusin",function(){on(k)})});
-svg.addEventListener("mouseleave",off);svg.addEventListener("focusout",off)});
+
+<script>
 (function(){
-if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
-var groups=["section>.wrap>h2","section>.wrap>.sub",".rcard",".card",".pillars>div",".note",".diff",".hw-fam",".hw-demo",".glance",".facts li",".pull",".arch",".help-box",".code",".closing"];
-var els=[];
-document.querySelectorAll(groups.join(",")).forEach(function(el){
-  el.classList.add("reveal");
-  var sibs=el.parentElement?[].slice.call(el.parentElement.children).filter(function(c){return c.matches(el.tagName)}):[];
-  el.style.setProperty("--i",Math.min(7,Math.max(0,sibs.indexOf(el))));
-  els.push(el);
-});
-if("IntersectionObserver" in window){
-  var io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:0.06,rootMargin:"0px 0px -30px 0px"});
-  els.forEach(function(el){io.observe(el)});
-}else{els.forEach(function(el){el.classList.add("in")})}
-if(matchMedia("(pointer:fine)").matches){
-  document.querySelectorAll(".rcard,.card,.pillars>div,.note,.diff,.hw-fam,.hw-demo,.glance,.facts li,.help-box").forEach(function(el){
-    el.classList.add("tilt-card");
-    el.addEventListener("pointermove",function(e){
-      var r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-      el.style.setProperty("--mx",x+"px");el.style.setProperty("--my",y+"px");
-      var rx=((y/r.height)-0.5)*-5.5,ry=((x/r.width)-0.5)*5.5;
-      el.classList.add("tilting");
-      el.style.transform="perspective(900px) rotateX("+rx.toFixed(2)+"deg) rotateY("+ry.toFixed(2)+"deg) translateY(-3px)";
-    },{passive:true});
-    el.addEventListener("pointerleave",function(){el.classList.remove("tilting");el.style.transform=""});
+  var root=document.documentElement;
+  function syncLinks(){var t=root.dataset.theme;if(t!=="dark"&&t!=="light")return;
+    document.querySelectorAll("a[href]").forEach(function(a){try{var u=new URL(a.href);
+      if(u.origin!==location.origin&&/^soccentric(-[a-z0-9-]+)?\.github\.io$/i.test(u.hostname)){u.searchParams.set("theme",t);a.href=u.toString()}}catch(e){}})}
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",root.dataset.theme==="dark"?"#13110f":"#f7f5f0");
+  syncLinks();
+  document.querySelector("button.theme")?.addEventListener("click",function(){
+    var n=root.dataset.theme!=="light"?"light":"dark";root.dataset.theme=n;
+    try{localStorage.setItem("theme",n)}catch(e){}
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",n==="light"?"#f7f5f0":"#13110f");
+    syncLinks();dispatchEvent(new Event("themechange"));
   });
-  document.querySelectorAll(".btn,nav a.hire").forEach(function(b){
-    b.addEventListener("pointermove",function(e){
-      var r=b.getBoundingClientRect(),dx=(e.clientX-r.left-r.width/2)*0.18,dy=(e.clientY-r.top-r.height/2)*0.22;
-      b.style.transform="translate3d("+dx.toFixed(1)+"px,"+dy.toFixed(1)+"px,0)";
-    },{passive:true});
-    b.addEventListener("pointerleave",function(){b.style.transform=""});
+  var h=document.querySelector("header"),m=document.querySelector("button.menu");
+  if(m){
+    m.addEventListener("click",function(){var o=h.classList.toggle("open");m.setAttribute("aria-expanded",o)});
+    document.querySelectorAll("#navlinks a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("open");m.setAttribute("aria-expanded","false")})});
+  }
+  var links=[].slice.call(document.querySelectorAll('#navlinks a[href^="#"]')).map(function(a){return{a:a,s:document.getElementById(a.getAttribute("href").slice(1))}}).filter(function(x){return x.s}),tick=0;
+  function spy(){
+    tick=0;var line=innerHeight*.3,cur=null,end=innerHeight+scrollY>=root.scrollHeight-4;
+    links.forEach(function(x){if(x.s.getBoundingClientRect().top<=line)cur=x});if(end&&links.length)cur=links[links.length-1];
+    links.forEach(function(x){var on=x===cur;x.a.classList.toggle("active",on);on?x.a.setAttribute("aria-current","true"):x.a.removeAttribute("aria-current")});
+  }
+  addEventListener("scroll",function(){if(!tick){tick=1;requestAnimationFrame(spy)}},{passive:true});
+  addEventListener("resize",spy);spy();
+  document.querySelectorAll(".arch").forEach(function(f){function e(){f.classList.toggle("end",f.scrollLeft+f.clientWidth>=f.scrollWidth-4)}f.addEventListener("scroll",e,{passive:true});addEventListener("resize",e);e()});
+  document.querySelectorAll(".arch-svg").forEach(function(svg){
+    var E=[].slice.call(svg.querySelectorAll(".edge-g")).map(function(g){return{g:g,f:g.getAttribute("data-from"),t:g.getAttribute("data-to")}});
+    function walk(s,down){var seen={},st=[s];seen[s]=1;while(st.length){var n=st.pop();E.forEach(function(e){var a=down?e.f:e.t,b=down?e.t:e.f;if(a===n&&!seen[b]){seen[b]=1;st.push(b)}})}return seen}
+    function on(id){var d=walk(id,1),u=walk(id,0);svg.classList.add("hovering");
+      svg.querySelectorAll(".node").forEach(function(n){var k=n.getAttribute("data-node");n.classList.toggle("on",!!(d[k]||u[k]));n.classList.toggle("focus",k===id)});
+      E.forEach(function(e){e.g.classList.toggle("on",!!((d[e.f]&&d[e.t])||(u[e.f]&&u[e.t])))});
+    }
+    function off(){svg.classList.remove("hovering");svg.querySelectorAll(".on,.focus").forEach(function(x){x.classList.remove("on");x.classList.remove("focus")})}
+    svg.querySelectorAll(".node").forEach(function(n){var k=n.getAttribute("data-node");n.addEventListener("mouseenter",function(){on(k)});n.addEventListener("focusin",function(){on(k)})});
+    svg.addEventListener("mouseleave",off);svg.addEventListener("focusout",off);
   });
-}
-})();</script><script src="flow.js?v=929de41b1e" defer></script></body></html>
+})();
+</script>
+
+</body>
+</html>
