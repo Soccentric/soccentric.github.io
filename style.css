@@ -81,7 +81,7 @@ p{margin:0 0 16px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 .skip{position:absolute;left:-9999px;top:12px;z-index:40;padding:10px 16px;border-radius:3px;background:var(--ink);color:var(--bg);font:500 13px var(--mono);text-decoration:none}
 .skip:focus{left:16px}
-.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.wrap{max-width:1440px;margin:0 auto;padding:0 32px}
 
 /* header */
 header{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -171,7 +171,7 @@ h3{font:500 17px/1.3 var(--display);letter-spacing:-.01em;margin:0 0 10px;color:
 .btn.primary{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .btn.primary:hover{opacity:.88;background:var(--ink);border-color:var(--ink)}
 
-.hero-visual{justify-self:end;width:100%;max-width:480px}
+.hero-visual{justify-self:end;width:100%;max-width:540px}
 .pcb{width:100%;height:auto;overflow:visible}
 .pcb-board{fill:var(--board);stroke:var(--board-edge);stroke-width:1.2}
 .pcb-inner{fill:none;stroke:rgba(255,255,255,.06);stroke-width:1}
