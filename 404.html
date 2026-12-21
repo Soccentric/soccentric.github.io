@@ -11,13 +11,13 @@
 <meta property="og:description" content="Page not found">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://soccentric.github.io/">
-<meta name="theme-color" content="#f7f5f0">
+<meta name="theme-color" content="#f4f3ee">
 <link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/ibm-plex-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>document.documentElement.dataset.theme="light";try{var p=new URLSearchParams(location.search),q=p.get("theme");if(q==="dark"||q==="light"){document.documentElement.dataset.theme=q;try{localStorage.setItem("theme",q)}catch(e){}p.delete("theme");var s=p.toString();history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash)}else{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}}catch(e){}</script>
 <script>if(/\.github\.io$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-61ZPWZPWJN");var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-61ZPWZPWJN";document.head.append(g)}</script>
 <link rel="icon" href="assets/chip.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=fa15e46bca">
+<link rel="stylesheet" href="style.css?v=304449cee8">
 <script src="contact.js?v=32834fab5b" defer></script>
 </head>
 <body>
@@ -42,11 +42,11 @@
 <script>
 (function(){
   var root=document.documentElement;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",root.dataset.theme==="dark"?"#13110f":"#f7f5f0");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content",root.dataset.theme==="dark"?"#0c0d10":"#f4f3ee");
   document.querySelector("button.theme")?.addEventListener("click",function(){
     var n=root.dataset.theme!=="light"?"light":"dark";root.dataset.theme=n;
     try{localStorage.setItem("theme",n)}catch(e){}
-    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",n==="light"?"#f7f5f0":"#13110f");
+    document.querySelector('meta[name="theme-color"]')?.setAttribute("content",n==="light"?"#f4f3ee":"#0c0d10");
   });
 })();
 </script>
