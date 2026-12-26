@@ -407,7 +407,7 @@ html.js-anim .hero-copy>*:nth-child(3){animation-delay:.21s}
 html.js-anim .hero-visual{opacity:0;animation:heroBoard 1.05s var(--ease) .12s both,heroFloat 6s ease-in-out 1.2s infinite alternate}
 /* header entrance: top menu fades in after 2s on every page */
 @keyframes headerIn{from{opacity:0;transform:translate3d(0,-8px,0)}to{opacity:1;transform:none}}
-html.js-anim header{opacity:0;animation:headerIn .6s var(--ease) 2s both}
+html.js-anim header{opacity:0;animation:headerIn 3s var(--ease) 1s both}
 
 
 /* 404 */
