@@ -191,7 +191,7 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .why-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:64px;align-items:start}
 .why-grid p{color:var(--ink-2);max-width:40em;margin:0 0 16px}
 .why-grid p:last-child{margin-bottom:0}
-.pull{margin:0;font:400 clamp(1.5rem,2vw,1.75rem)/1.3 var(--serif);letter-spacing:-.01em;color:var(--ink)}
+.pull{margin:0;align-self:center;text-align:center;font:400 clamp(1.5rem,2vw,1.75rem)/1.3 var(--serif);letter-spacing:-.01em;color:var(--ink)}
 .pull span{display:block}
 
 /* architectural hairline matrix for pillars */
@@ -266,7 +266,7 @@ section{padding:88px 0;border-top:1px solid var(--line)}
 .legend .lg.vv::before{background:none;border:2px solid var(--accent-2)}
 .legend .lg.fac::before{background:var(--accent-3)}
 
-/* engineering notes matrix */
+/* highlights: three stacks */
 .notes{
   display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
   gap:1px; background:var(--line); border:1px solid var(--line);

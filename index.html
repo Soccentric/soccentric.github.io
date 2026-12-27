@@ -22,7 +22,7 @@
 <script>document.documentElement.dataset.theme="light";try{var p=new URLSearchParams(location.search),q=p.get("theme");if(q==="dark"||q==="light"){document.documentElement.dataset.theme=q;try{localStorage.setItem("theme",q)}catch(e){}p.delete("theme");var s=p.toString();history.replaceState(null,"",location.pathname+(s?"?"+s:"")+location.hash)}else{var t=localStorage.getItem("theme");if(t==="dark"||t==="light")document.documentElement.dataset.theme=t}}catch(e){}if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("js-anim");</script>
 <script>if(/\.github\.io$/.test(location.hostname)){window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());gtag("config","G-61ZPWZPWJN");var g=document.createElement("script");g.async=true;g.src="https://www.googletagmanager.com/gtag/js?id=G-61ZPWZPWJN";document.head.append(g)}</script>
 <link rel="icon" href="assets/chip.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css?v=983c02119a">
+<link rel="stylesheet" href="style.css?v=7e4f2e566f">
 <script src="contact.js?v=8a539e38cd" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SOCCENTRIC","url":"https://soccentric.github.io/","sameAs":["https://soccentric.com","https://github.com/Soccentric"],"founder":{"@type":"Person","name":"Sandesh Ghimire","jobTitle":"Embedded software and firmware engineer","email":"mailto:sandesh@soccentric.com"}}</script>
 </head>
@@ -32,7 +32,7 @@
   <div class="wrap">
     <a class="brand" href="https://soccentric.github.io/" aria-label="SOCCENTRIC home"><svg class="mark" viewBox="0 0 24 24" aria-hidden="true"><path class="pins" d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/><rect class="pkg" x="5" y="5" width="14" height="14" rx="2.5"/><rect class="die" x="9" y="9" width="6" height="6" rx="1"/></svg><span>SOCCENTR<i>I</i>C</span></a>
     <nav aria-label="Main">
-      <span class="links" id="navlinks"><a href="#main">Home</a><a href="#story">Genesis</a><a href="#what">What's included</a><a href="#open">Open platform</a><a href="#arch">Architecture</a><a href="#notes">Notes</a><a href="#platforms">Platforms</a></span>
+      <span class="links" id="navlinks"><a href="#main">Home</a><a href="#story">Genesis</a><a href="#what">What's included</a><a href="#open">Open platform</a><a href="#arch">Architecture</a><a href="#highlights">Highlights</a><a href="#platforms">Platforms</a></span>
       <a class="hire" href="https://soccentric.com/?contact=1" data-contact aria-label="Contact"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg><span>Contact</span></a>
       <button class="theme" type="button" aria-label="Dark theme" aria-pressed="false" title="Dark / light theme"><svg class="ic moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><svg class="ic sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg></button>
       <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
@@ -167,13 +167,13 @@
     <div class="legend"><span class="lg prod">Production: OS, management, WebConfig, HQ</span><span class="lg vv">IV&amp;V: HAL, Client, Server, Dashboard, PySDK</span></div>
   </div></section>
 
-  <section id="notes"><div class="wrap">
-    <h2>Engineering <em>notes</em></h2>
-    <p class="sub">Core design decisions behind the platforms.</p>
+  <section id="highlights"><div class="wrap">
+    <h2>Highlights</h2>
+    <p class="sub">Three stacks behind every platform: the board, its software and its test tools.</p>
     <div class="notes">
-      <article class="note"><h3>Dedicated per silicon, uniform by design</h3><p>Each processor family lives in its own GitHub organization and repository set, keeping every workspace focused on a single target. All nine Linux platforms share the same eleven-repo layout, Makefile interface, and WebConfig engine.</p><ul><li>Dedicated org and site per silicon family</li><li>Same 11-repo layout and Makefile workflow</li><li>Hardware specifics isolated to manifests and BSPs</li></ul></article>
-      <article class="note"><h3>Fail-safe boot and OTA updates</h3><p>Linux platforms pair multi-stage boot with SWUpdate A/B images that you sign with your own key. On STM32, Lyra&#x27;s ~28 KB bootloader verifies ECDSA P-256 signatures before erase and on every boot, rolling back after three failed trials without burning OTP.</p><ul><li>Dual-slot A/B updates on Linux and STM32</li><li>Signature check before erase and at boot</li><li>Watchdog trial boot and non-OTP anti-rollback</li></ul></article>
-      <article class="note"><h3>Validation on the shipping stack</h3><p>The V&amp;V stack runs directly on the production OS and HAL. An on-device gRPC daemon sequences tests and spools results locally across disconnects, streaming live to the Server, Dashboard, and PySDK.</p><ul><li>C++17 HAL and gRPC daemon on the same OS</li><li>Durable local spool survives network drops</li><li>Live Dashboard streams and scriptable PySDK</li></ul></article>
+      <article class="note"><h3>Hardware</h3><p>Electrical (EE) and mechanical (ME) reference designs for each processor family. Start from our board and enclosure, then change them to suit your product.</p><ul><li>Schematic, PCB layout and bill of materials in KiCad</li><li>Enclosure model sized from the board, with FreeCAD source</li><li>One pinout definition behind OS and HAL bring-up</li></ul></article>
+      <article class="note"><h3>Production Platform</h3><p>The software that ships on your product: OS, middleware, on-device management and fleet management. All nine Linux platforms share the same repository layout and Makefile workflow.</p><ul><li>A/B updates signed with your own key (in progress on Joshua)</li><li>Web dashboard on the device for network and system settings</li><li>On STM32, a ~28 KB bootloader checks signatures at every boot and rolls back failed updates</li></ul></article>
+      <article class="note"><h3>IV&amp;V</h3><p>The tools that test your board on the same OS and hardware libraries you ship, from the bench to the production line.</p><ul><li>35+ hardware test modules on Linux, run from a browser or a Python SDK</li><li>Results are kept on the device if the network drops</li><li>On STM32, factory firmware and a station app for board test</li></ul></article>
     </div>
   </div></section>
 
